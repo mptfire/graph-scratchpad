@@ -51,6 +51,9 @@ async function until(fn, msg, ms = 8000) {
 }
 
 startServer()
+// wait for the server, then prove the cross-origin/non-JSON guards work over real HTTP
+await until(async () => { try { return (await fetch(BASE + '/api/sync')).ok } catch { return false } }, 'sync server is up')
+await crossOriginProtections()
 await sleep(600)
 
 const A = await launch({ userDataDir: mkdtempSync(join(tmp, 'gs-sync-a-')) })
